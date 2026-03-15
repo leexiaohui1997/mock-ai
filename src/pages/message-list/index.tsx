@@ -1,3 +1,3 @@
 export default function MessageList() {
-  return <div>MessageList</div>
+  return <div style={{ padding: 24 }}>MessageList</div>
 }

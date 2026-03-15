@@ -1,36 +1,39 @@
-import { MenuFoldOutlined, MenuUnfoldOutlined } from '@ant-design/icons'
-import { Flex, Layout, Space, theme as antdTheme } from 'antd'
-import { type PropsWithChildren, useCallback, useState } from 'react'
+import { Flex, Layout, Space, theme } from 'antd'
+import { type PropsWithChildren } from 'react'
 
-import HeaderButton from './HeaderButton'
+const { Header, Content } = Layout
 
 export default function AppLayout({ children }: PropsWithChildren) {
-  const { token } = antdTheme.useToken()
-
-  const [collapsed, setCollapsed] = useState(false)
-  const toggleCollapsed = useCallback(() => setCollapsed(!collapsed), [collapsed])
+  const { token } = theme.useToken()
 
   return (
-    <Layout hasSider style={{ height: '100vh' }}>
-      <Layout.Sider width={240} collapsed={collapsed} />
+    <Layout style={{ height: '100vh' }}>
+      <Header
+        style={{
+          background: token.colorBgBase,
+          borderBottom: `1px solid ${token.colorBorderSecondary}`,
+          padding: '0 24px',
+        }}
+      >
+        <Flex align="center">
+          <Space>
+            <a href="/">
+              <h1
+                style={{
+                  margin: 0,
+                  fontSize: 20,
+                  color: token.colorPrimary,
+                }}
+              >
+                MockAi
+              </h1>
+            </a>
+          </Space>
+        </Flex>
+      </Header>
+
       <Layout>
-        <Layout.Header
-          style={{
-            background: token.colorBgContainer,
-            color: token.colorText,
-            padding: 0,
-          }}
-        >
-          <Flex align="center" justify="space-between">
-            <Space>
-              <HeaderButton
-                icon={collapsed ? <MenuUnfoldOutlined /> : <MenuFoldOutlined />}
-                onClick={toggleCollapsed}
-              />
-            </Space>
-          </Flex>
-        </Layout.Header>
-        <Layout.Content>{children}</Layout.Content>
+        <Content>{children}</Content>
       </Layout>
     </Layout>
   )
