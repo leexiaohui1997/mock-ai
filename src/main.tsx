@@ -1,10 +1,15 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 
+import { AppProviders } from './providers/AppProviders'
+import App from './App'
+
 import './styles/index.scss'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <div>Hello MockAI</div>
+    <AppProviders>
+      <App />
+    </AppProviders>
   </StrictMode>,
 )
